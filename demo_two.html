@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curricular Practical Training (CPT)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #e5e7eb;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            color: #6b7280;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.25rem;
+            text-align: left;
+            width: 100%;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background-color: #f3f4f6;
+            color: var(--primary-color);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-left-color: var(--secondary-color);
+        }
+        
+        .tab-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section {
+            padding: 2rem;
+        }
+        
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-card h5 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .alert-info {
+            border-left: 4px solid var(--secondary-color);
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+        }
+        
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-header {
+            background: #f9fafb;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .faq-header:hover {
+            background: #f3f4f6;
+        }
+        
+        .faq-body {
+            padding: 1rem;
+            display: none;
+        }
+        
+        .section-icon {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .nav-tabs {
+                flex-direction: row;
+                overflow-x: auto;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .nav-tabs .nav-link {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .nav-tabs .nav-link.active {
+                border-left: none;
+                border-bottom-color: var(--secondary-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h1 class="display-4 fw-bold mb-3">Curricular Practical Training (CPT)</h1>
+                    <p class="lead">Complete guide for international students seeking work authorization</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Vertical Navigation -->
+            <div class="col-lg-3 col-md-4">
+                <div class="nav flex-column nav-tabs sticky-top" id="v-pills-tab" role="tablist" aria-orientation="vertical" style="top: 20px;">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="pill" data-bs-target="#overview" type="button" role="tab">
+                        <i class="fas fa-info-circle section-icon"></i>Overview
+                    </button>
+                    <button class="nav-link" id="eligibility-tab" data-bs-toggle="pill" data-bs-target="#eligibility" type="button" role="tab">
+                        <i class="fas fa-check-circle section-icon"></i>Eligibility Requirements
+                    </button>
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="pill" data-bs-target="#contact" type="button" role="tab">
+                        <i class="fas fa-phone section-icon"></i>Contact Information
+                    </button>
+                    <button class="nav-link" id="quarters-tab" data-bs-toggle="pill" data-bs-target="#quarters" type="button" role="tab">
+                        <i class="fas fa-calendar section-icon"></i>CPT Quarters
+                    </button>
+                    <button class="nav-link" id="when-apply-tab" data-bs-toggle="pill" data-bs-target="#when-apply" type="button" role="tab">
+                        <i class="fas fa-clock section-icon"></i>When to Apply
+                    </button>
+                    <button class="nav-link" id="how-apply-tab" data-bs-toggle="pill" data-bs-target="#how-apply" type="button" role="tab">
+                        <i class="fas fa-clipboard-list section-icon"></i>How to Apply
+                    </button>
+                    <button class="nav-link" id="application-materials-tab" data-bs-toggle="pill" data-bs-target="#application-materials" type="button" role="tab">
+                        <i class="fas fa-file-alt section-icon"></i>Application Materials
+                    </button>
+                    <button class="nav-link" id="job-offer-tab" data-bs-toggle="pill" data-bs-target="#job-offer" type="button" role="tab">
+                        <i class="fas fa-briefcase section-icon"></i>Job Offer Letter
+                    </button>
+                    <button class="nav-link" id="application-form-tab" data-bs-toggle="pill" data-bs-target="#application-form" type="button" role="tab">
+                        <i class="fas fa-wpforms section-icon"></i>CPT Application Form
+                    </button>
+                    <button class="nav-link" id="application-fee-tab" data-bs-toggle="pill" data-bs-target="#application-fee" type="button" role="tab">
+                        <i class="fas fa-dollar-sign section-icon"></i>Application Fee
+                    </button>
+                    <button class="nav-link" id="important-info-tab" data-bs-toggle="pill" data-bs-target="#important-info" type="button" role="tab">
+                        <i class="fas fa-exclamation-triangle section-icon"></i>Important Things to Know
+                    </button>
+                    <button class="nav-link" id="start-date-tab" data-bs-toggle="pill" data-bs-target="#start-date" type="button" role="tab">
+                        <i class="fas fa-play section-icon"></i>CPT Start Date
+                    </button>
+                    <button class="nav-link" id="end-date-tab" data-bs-toggle="pill" data-bs-target="#end-date" type="button" role="tab">
+                        <i class="fas fa-stop section-icon"></i>CPT End Date
+                    </button>
+                    <button class="nav-link" id="employment-tab" data-bs-toggle="pill" data-bs-target="#employment" type="button" role="tab">
+                        <i class="fas fa-building section-icon"></i>Dates of Employment
+                    </button>
+                    <button class="nav-link" id="responsibilities-tab" data-bs-toggle="pill" data-bs-target="#responsibilities" type="button" role="tab">
+                        <i class="fas fa-user-check section-icon"></i>Student Responsibilities
+                    </button>
+                    <button class="nav-link" id="faq-tab" data-bs-toggle="pill" data-bs-target="#faq" type="button" role="tab">
+                        <i class="fas fa-question-circle section-icon"></i>FAQ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="col-lg-9 col-md-8">
+                <div class="tab-content" id="v-pills-tabContent">
+                    <!-- Overview -->
+                    <div class="tab-pane fade show active content-section" id="overview" role="tabpanel">
+                        <h3><i class="fas fa-info-circle text-primary me-2"></i>Overview</h3>
+                        <div class="info-card">
+                            <p>Curricular Practical Training (CPT) is work authorization that allows current F-1 students to participate in a cooperative education program or work to complete degree requirements under the direct supervision of faculty.</p>
+                            <p>CPT is integral to your established curriculum and you can only do the type of work that is described in your degree requirements. Types of jobs include: Internship, cooperative education program, practicum.</p>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> You can participate in both full-time or part-time CPT as long as you are continuously registered (only in pre-completion OPT)
+                        </div>
+                    </div>
+
+                    <!-- Eligibility Requirements -->
+                    <div class="tab-pane fade content-section" id="eligibility" role="tabpanel">
+                        <h3><i class="fas fa-check-circle text-primary me-2"></i>Eligibility Requirements</h3>
+                        <div class="info-card">
+                            <h5>In order to be eligible for CPT, you must:</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Hold a valid F-1 status</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Have completed 2 academic year (four semesters) before participating in optional practical training for the first job. This is requirement only applies to part-time CPT. If you work more than 20 hrs/week during an academic year, this constitutes full-time CPT.</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Have a job offer for employment that is directly related to your major area of study</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Have a valid I-20 issued by Queens International CFO office</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Have not been out of school for more than 150 consecutive days or for a cumulative total of 150 days in a given immigration status (excluding authorized breaks such as winter/summer/spring breaks)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="tab-pane fade content-section" id="contact" role="tabpanel">
+                        <h3><i class="fas fa-phone text-primary me-2"></i>Contact Information</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-card">
+                                    <h5>Office Information</h5>
+                                    <p><strong>Email:</strong> international@queens.edu</p>
+                                    <p><strong>Phone:</strong> (704) 337-2225</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CPT Quarters -->
+                    <div class="tab-pane fade content-section" id="quarters" role="tabpanel">
+                        <h3><i class="fas fa-calendar text-primary me-2"></i>CPT Quarter</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Application Period</th>
+                                        <th>Semester</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Due Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>July - August</td>
+                                        <td>Fall 2023</td>
+                                        <td>August 28, 2023</td>
+                                        <td>December 15, 2023</td>
+                                        <td>July 31st</td>
+                                    </tr>
+                                    <tr>
+                                        <td>November - December</td>
+                                        <td>Spring 2024</td>
+                                        <td>January 16, 2024</td>
+                                        <td>May 10, 2024</td>
+                                        <td>Dec 31st</td>
+                                    </tr>
+                                    <tr>
+                                        <td>March - April</td>
+                                        <td>Summer 2024</td>
+                                        <td>May 20, 2024</td>
+                                        <td>August 9, 2024</td>
+                                        <td>April 30th</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- When to Apply -->
+                    <div class="tab-pane fade content-section" id="when-apply" role="tabpanel">
+                        <h3><i class="fas fa-clock text-primary me-2"></i>When to Apply</h3>
+                        <div class="info-card">
+                            <p>Applications may be submitted at any time as long as the application student meets the U.S. criteria for maintaining primary level of work. Students who have successfully maintained or obtained previous primary levels of support may apply for another semester's worth of academic credit.</p>
+                            <div class="alert alert-warning">
+                                <strong>Note:</strong> Do not wait until the last minute to apply. You must ensure that your paperwork is processed and approved BEFORE your employment can begin.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- How to Apply -->
+                    <div class="tab-pane fade content-section" id="how-apply" role="tabpanel">
+                        <h3><i class="fas fa-clipboard-list text-primary me-2"></i>How to Apply</h3>
+                        <div class="info-card">
+                            <h5>Application Process:</h5>
+                            <ol>
+                                <li>Review eligibility requirements</li>
+                                <li>Secure a job offer related to your field of study</li>
+                                <li>Complete all required application materials</li>
+                                <li>Submit application and wait for processing</li>
+                                <li>Receive updated I-20 with work authorization</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Application Materials -->
+                    <div class="tab-pane fade content-section" id="application-materials" role="tabpanel">
+                        <h3><i class="fas fa-file-alt text-primary me-2"></i>Application Materials</h3>
+                        <div class="info-card">
+                            <h5>Required Documents:</h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-file text-info me-2"></i>Job offer letter</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Job description and responsibilities</li>
+                                <li><i class="fas fa-file text-info me-2"></i>How does your work relate to your field of study</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Letter of recommendation</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Work contract (if the employer is a Research & Found one hundred dollars)</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Employment Form material</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Submit the application</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Official academic transcript</li>
+                                <li><i class="fas fa-file text-info me-2"></i>Copy of passport and visa</li>
+                            </ul>
+                            <div class="mt-3">
+                                <button class="btn btn-primary me-2">Submit</button>
+                                <button class="btn btn-outline-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Offer Letter -->
+                    <div class="tab-pane fade content-section" id="job-offer" role="tabpanel">
+                        <h3><i class="fas fa-briefcase text-primary me-2"></i>Job Offer Letter</h3>
+                        <div class="info-card">
+                            <p>The job offer letter must show that offer letter applying for CPT. The letter must have the following:</p>
+                            <ul>
+                                <li>Job description and responsibilities</li>
+                                <li>Start and End dates (it's important to provide both dates)</li>
+                                <li>Work schedule</li>
+                                <li>Supervisor contact information</li>
+                                <li>Company letterhead and signature</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CPT Application Form -->
+                    <div class="tab-pane fade content-section" id="application-form" role="tabpanel">
+                        <h3><i class="fas fa-wpforms text-primary me-2"></i>CPT Application Form</h3>
+                        <div class="info-card">
+                            <p>Download the CPT Application Form from the link provided. Then you will have three different completion-related options.</p>
+                            <p>Users should save you some confusion by using page 2 online forms. Recent Office have many different employee records have made available:</p>
+                            <div class="mt-3">
+                                <button class="btn btn-primary me-2">Download</button>
+                                <button class="btn btn-outline-secondary">Preview</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application Fee -->
+                    <div class="tab-pane fade content-section" id="application-fee" role="tabpanel">
+                        <h3><i class="fas fa-dollar-sign text-primary me-2"></i>Application Fee</h3>
+                        <div class="info-card">
+                            <h5>CPT Fees</h5>
+                            <p>All students applying for CPT are required to submit Queens Office Fee CPT fee of each time CPT initial report. This notification can be either web application like prescribed.</p>
+                            <div class="alert alert-info">
+                                <strong>Payment Methods:</strong> Credit card, check, or money order
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Things to Know -->
+                    <div class="tab-pane fade content-section" id="important-info" role="tabpanel">
+                        <h3><i class="fas fa-exclamation-triangle text-primary me-2"></i>Important Things to Know</h3>
+                        <div class="info-card">
+                            <h5>CPT Start Date</h5>
+                            <p>Students must not start any form of the during you are authorized. You must have it that CPT cannot.</p>
+                        </div>
+                    </div>
+
+                    <!-- CPT Start Date -->
+                    <div class="tab-pane fade content-section" id="start-date" role="tabpanel">
+                        <h3><i class="fas fa-play text-primary me-2"></i>CPT Start Date</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Application Period</th>
+                                        <th>Processing Time</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Due Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>July - August</td>
+                                        <td>August 28, 2023</td>
+                                        <td>August 28, 2023</td>
+                                        <td>December 15, 2023</td>
+                                        <td>July 31st</td>
+                                    </tr>
+                                    <tr>
+                                        <td>November - December</td>
+                                        <td>January 16, 2024</td>
+                                        <td>January 16, 2024</td>
+                                        <td>May 10, 2024</td>
+                                        <td>Dec 31st</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CPT End Date -->
+                    <div class="tab-pane fade content-section" id="end-date" role="tabpanel">
+                        <h3><i class="fas fa-stop text-primary me-2"></i>CPT End Date</h3>
+                        <div class="info-card">
+                            <p>If you still order previous and cannot ask for the official authorization, you cannot list any of the CPT application.</p>
+                            <div class="alert alert-warning">
+                                <strong>Important:</strong> Your CPT authorization will end on the date specified in your I-20. You must stop working immediately on this date.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dates of Employment -->
+                    <div class="tab-pane fade content-section" id="employment" role="tabpanel">
+                        <h3><i class="fas fa-building text-primary me-2"></i>Dates of Employment</h3>
+                        <div class="info-card">
+                            <p>Employment dates must be clearly specified in your job offer letter and CPT application. These dates determine the validity period of your work authorization.</p>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div style="border: 2px solid #dc3545; border-radius: 8px; padding: 15px; background: #fff5f5;">
+                                        <h6 class="text-danger">Start Date Requirements:</h6>
+                                        <ul class="small text-muted mb-0">
+                                            <li>Must not be earlier than I-20 start date</li>
+                                            <li>Must align with academic calendar</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style="border: 2px solid #dc3545; border-radius: 8px; padding: 15px; background: #fff5f5;">
+                                        <h6 class="text-danger">End Date Requirements:</h6>
+                                        <ul class="small text-muted mb-0">
+                                            <li>Must not exceed semester end date</li>
+                                            <li>Must be specified in job offer</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Responsibilities -->
+                    <div class="tab-pane fade content-section" id="responsibilities" role="tabpanel">
+                        <h3><i class="fas fa-user-check text-primary me-2"></i>Student Responsibilities While on CPT</h3>
+                        <div class="info-card">
+                            <h5>Students must maintain the following requirements while in CPT or in cases employment in CPT:</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must maintain a valid F-1 status (3 + department: 3 + 1 registration)</li>
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must report change of address within 10 days of the move</li>
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must report any changes to employment plans</li>
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must not exceed authorized hours of employment</li>
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must not work before receiving work authorization</li>
+                                <li><i class="fas fa-chevron-right text-primary me-2"></i>Must stop working immediately when CPT expires</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="tab-pane fade content-section" id="faq" role="tabpanel">
+                        <h3><i class="fas fa-question-circle text-primary me-2"></i>Frequently Asked Questions</h3>
+                        <div class="faq-container">
+                            <div class="faq-item">
+                                <div class="faq-header" onclick="toggleFAQ(this)">
+                                    <strong>How can I apply for a Social Security number (SSN)?</strong>
+                                    <i class="fas fa-chevron-down float-end"></i>
+                                </div>
+                                <div class="faq-body">
+                                    <p>You can apply for an SSN after you receive your CPT authorization and have started working.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <div class="faq-header" onclick="toggleFAQ(this)">
+                                    <strong>What do I do if the CPT starts early?</strong>
+                                    <i class="fas fa-chevron-down float-end"></i>
+                                </div>
+                                <div class="faq-body">
+                                    <p>You must apply for CPT authorization before your intended start date. You cannot work without proper authorization.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <div class="faq-header" onclick="toggleFAQ(this)">
+                                    <strong>Will volunteer or CPT affect my OPT eligibility?</strong>
+                                    <i class="fas fa-chevron-down float-end"></i>
+                                </div>
+                                <div class="faq-body">
+                                    <p>Full-time CPT (more than 20 hours per week) for one academic year or more will make you ineligible for OPT.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <div class="faq-header" onclick="toggleFAQ(this)">
+                                    <strong>Can I start working on CPT?</strong>
+                                    <i class="fas fa-chevron-down float-end"></i>
+                                </div>
+                                <div class="faq-body">
+                                    <p>You can only start working after receiving proper CPT authorization from the International Office.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // FAQ Toggle Function
+        function toggleFAQ(element) {
+            const faqBody = element.nextElementSibling;
+            const icon = element.querySelector('.fa-chevron-down');
+            
+            if (faqBody.style.display === 'none' || faqBody.style.display === '') {
+                faqBody.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                faqBody.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+        
+        // Smooth scrolling for mobile
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    setTimeout(() => {
+                        document.querySelector('.tab-content').scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 100);
+                }
+            });
+        });
+        
+        // Update active nav on scroll (optional enhancement)
+        window.addEventListener('scroll', function() {
+            // Add scroll-based navigation updates here if needed
+        });
+    </script>
+</body>
+</html>
